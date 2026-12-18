@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考研刷题 · 数学二 + 408</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>考研刷题</h1>
+  <p class="sub">数学二 + 408 · 错题本 · 打卡台账</p>
+  <nav>
+    <button data-view="home" class="nav-btn active">开始刷题</button>
+    <button data-view="mistakes" class="nav-btn">错题本 <span id="mistake-count" class="badge"></span></button>
+    <button data-view="stats" class="nav-btn">统计</button>
+  </nav>
+</header>
+
+<main>
+  <!-- 首页：选题 -->
+  <section id="view-home" class="view">
+    <div class="card">
+      <label>科目
+        <select id="sel-subject"></select>
+      </label>
+      <label>章节
+        <select id="sel-chapter"></select>
+      </label>
+      <label>模式
+        <select id="sel-mode">
+          <option value="sequence">顺序刷题</option>
+          <option value="random">随机抽题</option>
+          <option value="mistakes">只刷错题</option>
+        </select>
+      </label>
+      <label>题量
+        <select id="sel-count">
+          <option value="5">5 题</option>
+          <option value="10" selected>10 题</option>
+          <option value="20">20 题</option>
+          <option value="0">全部</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="chk-instant" checked> 答完立即看解析（学习模式）</label>
+      <button id="btn-start" class="primary">开始</button>
+      <p id="home-hint" class="hint"></p>
+    </div>
+    <div class="card">
+      <h3>今日打卡</h3>
+      <div id="checkin-box"></div>
+    </div>
+  </section>
+
+  <!-- 答题 -->
+  <section id="view-quiz" class="view hidden">
+    <div class="quiz-top">
+      <span id="quiz-progress"></span>
+      <span id="quiz-timer">00:00</span>
+    </div>
+    <div class="progress-bar"><div id="progress-fill"></div></div>
+    <div class="card">
+      <p id="quiz-meta" class="meta"></p>
+      <p id="quiz-question" class="question"></p>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback" class="feedback hidden"></div>
+      <div class="quiz-actions">
+        <button id="btn-prev">上一题</button>
+        <button id="btn-next" class="primary">下一题</button>
+        <button id="btn-submit" class="danger hidden">交卷</button>
+      </div>
+    </div>
+    <div id="answer-card" class="answer-card"></div>
+  </section>
+
+  <!-- 结果 -->
+  <section id="view-result" class="view hidden">
+    <div class="card center">
+      <h2 id="result-title"></h2>
+      <p id="result-detail"></p>
+      <button id="btn-again" class="primary">再来一组</button>
+      <button id="btn-to-mistakes">看错题本</button>
+    </div>
+    <div id="result-list"></div>
+  </section>
+
+  <!-- 错题本 -->
+  <section id="view-mistakes" class="view hidden">
+    <div class="toolbar">
+      <button id="btn-review-mistakes" class="primary">重做全部错题</button>
+      <button id="btn-export">导出数据 JSON</button>
+      <label class="file-btn">导入题库 JSON<input type="file" id="file-import" accept=".json" hidden></label>
+    </div>
+    <div id="mistake-list"></div>
+  </section>
+
+  <!-- 统计 -->
+  <section id="view-stats" class="view hidden">
+    <div id="stats-box"></div>
+  </section>
+</main>
+
+<footer>数据保存在浏览器本地（localStorage），不上传。题库在 <code>js/questions.js</code>，可自行扩充。</footer>
+<script src="js/questions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
